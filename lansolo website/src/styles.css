@@ -1,0 +1,196 @@
+@import 'tailwindcss';
+
+/*
+  One system. Dealt with the design-taste skill for a service page: the
+  "clay-pine" palette (warm stone ground, near-black ink) with the brand's
+  blue as the one accent, the Onest pairing, soft radii, flat colour only.
+  Dark pages and their gradients are for software pages; this one is a trade.
+*/
+@theme {
+  --font-sans: 'Onest', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+  --font-display: 'Onest', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+
+  --color-bg: #f2efe8;
+  --color-surface: #e7e1d5;
+  --color-ink: #14243c;
+  --color-muted: #56606e;
+  --color-faint: #66707d;
+  --color-line: rgb(20 36 60 / 0.14);
+  --color-accent: #1f5bd0;
+  --color-accent-ink: #ffffff;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+}
+
+:root {
+  --gut: 80px;
+  --nav: 72px;
+  --padt: 120px;
+  --padb: 72px;
+}
+
+@media (max-width: 639px) {
+  :root {
+    --gut: 24px;
+    --nav: 56px;
+    --padt: 96px;
+    --padb: 48px;
+  }
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    border-color: var(--color-line);
+  }
+  html {
+    background-color: var(--color-bg);
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: auto;
+    scroll-padding-top: 0;
+  }
+  body {
+    margin: 0;
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.625;
+    letter-spacing: -0.011em;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: rgb(31 91 208 / 0.18);
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 400;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  input,
+  textarea {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  img {
+    display: block;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* The one wrap: 1280 wide, x 80 and x 1360 at 1440. */
+  .wrap {
+    width: min(100% - 2 * var(--gut), 1280px);
+    margin-inline: auto;
+  }
+
+  /* One section per screen, content top-aligned on the h2. */
+  .section {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: 100svh;
+    padding-top: var(--padt);
+    padding-bottom: var(--padb);
+  }
+
+  /* The first screen: no phone bar, so its foot is the padb alone. */
+  .hero {
+    padding-bottom: 32px;
+  }
+  @media (min-width: 1024px) {
+    .hero {
+      padding-bottom: var(--padb);
+    }
+  }
+
+  /* A ruled row: the one hairline the page uses inside content edges. */
+  .row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .link {
+    color: var(--color-ink);
+    text-decoration-line: underline;
+    text-decoration-color: rgb(20 36 60 / 0.25);
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.2s;
+  }
+  .link:hover {
+    text-decoration-color: var(--color-ink);
+  }
+
+  .label {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--color-ink);
+  }
+
+  /* A photograph that leads somewhere: it zooms inside its frame. */
+  .shot {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+  .shot img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  /* Zoom only where a pointer can hover. On a touch screen the hover state
+     sticks to the last tap, so a photo would stay zoomed. */
+  @media (hover: hover) and (pointer: fine) {
+    .shot:hover img {
+      transform: scale(1.03);
+    }
+  }
+}
+
+/* The statement moment: words turn from half ink to ink as the block crosses
+   the middle of the screen. It rests under reduced motion. */
+.statement-word {
+  transition: opacity 0.25s linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .statement-word {
+    opacity: 1 !important;
+  }
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
